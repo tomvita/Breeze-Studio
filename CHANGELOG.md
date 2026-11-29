@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.13] - 2026-11-29
+
+Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.12) and **pchost 0.7b** for games on the PC (new: only the Files fix below; `breeze_mono.dll` is the same, keep it beside `pchost.exe`).
+
+- **Objects: every class of a Unity game is listed.** The map gives a class's klass address only when the game's global for it has been set, which happens once the class's own code has run. Studio left out every class without one: two thirds of them in Roots of Pacha (8,778 of 13,016, HealthComponent and PlayerStats among them). So **has field** `currentHealth` listed three classes but not the HealthComponent open beside it. They are all there now. Only their statics stay unread until the game makes the global.
+- **Objects > Instances on such a class** finds its klass by name (about 1 s, once a session) instead of stopping. Roots of Pacha: the 3 PlayerStats objects, the cheat's one among them, in 1 s.
+- **Instances shows its errors in its own window.** A search that failed left the window on "looking for the objects of ..." for ever, while the error went to the Objects tab's status line, out of sight. **Refresh** tries again.
+- **Make AOB hook keeps the script** (PC games, like Hook here in 0.12). **Add cheat** and **Replace cheat** save it in `studio_hook_sources.json`. **Edit source** on the Cheats tab and **Hook sources...** open it again; a cheat made before this is rebuilt from its code, with its jumps as labels. Adding the same cheat a second time asks whether to replace it instead of adding a copy, and a new name in Edit source adds a new cheat from the old one.
+- **Make AOB hook: patterns that are unique.** When the code after the hook repeats elsewhere (a common function ending), the pattern now grows backwards from the hook until it matches only once.
+- **Code tab on PC games:** functions split into chained `.pdata` pieces are named after their function, not `func_XXXX`. A right-click action straight after **Go** waits for the new listing (it could act on the old cursor).
+- **Files with pchost 0.7b:** the SD card side shows its Windows paths and Windows' right-click menu (with 0.7a it had neither: pchost's SD folder is `pchost_sd`, which Studio did not know). pchost now tells Studio which folder it uses.
+
 ## [0.12] - 2026-11-28
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator and **pchost 0.7a** for games on the PC (both the same as in 0.11).
