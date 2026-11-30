@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.14] - 2026-11-30
+
+Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.13) and **pchost 0.8** for games on the PC (new: `pchost.exe` and `breeze_mono.dll`, keep them side by side). Cheats with a Mono method (below) need pchost 0.8; an older pchost refuses them.
+
+- **Results tab.** **Find chain**, **Methods** and **Instances** open a page each in a new tab, instead of taking the Objects view's place, so **Back** or opening an object no longer loses a search. Every page has a **filter** (`shoot` keeps 14 of a Weapon's 531 methods), **Refresh**, **Search again** and live values; its rows open, change, bookmark and make cheats as in Objects. **Find chain pages are kept per game** and come back when Studio opens the game again, each chain read again in the new run.
+- **Find chain starts at once.** Before reading the game it works out which classes can lead to the target, and that took 122 s on Sulfur's 30,522 classes, with nothing on screen. It takes 1.2 s now, with exactly the same result, and the page says what it is doing.
+- **Instances: find value.** Type a number: every field of every object is read again and only the objects with a field equal to it stay, the matching fields added as columns (`100` finds a 100 in `hp` and a 100.0 in `speed`; `0x32` works too).
+- **Add to bookmarks** takes several rows, methods (under **Methods**; on a Mono game by name, so found again every run), and a class's fields with no object (a class view): they go into a `struct` of that class in the game's bookmark file.
+- **Bookmarks:** double-click a bookmark's **address** to open it in Memory with its chain; double-click the value still changes it.
+- **Code, instruction watch (F8): regs.** `rcx rdx` makes a row per address and those registers' values, each a column, as Breeze's watch keeps each caller apart (pchost 0.8; on a test program 3 objects x 2 indexes gave exactly 6 rows). With the Objects tab's map a register that points at an object shows its class, and **what it is** names the field at the address (`Unit.<isInvulnerable>k__BackingField`).
+- **Code on PC games:** the mouse wheel past the top or bottom of a function goes on into the code before or after it; big functions and caves decode from a real instruction, so no line is shifted; a Mono method's listing starts at its first instruction, asked of the running game; a cave's jump back shows as its address. **Stepping follows the game** into a cheat's cave or a DLL (the listing stayed put). **At a break Studio comes above the game's window** until the game runs again.
+- **Methods on a Mono game showed an earlier run's addresses** (`Weapon::Shoot` at the place it had in the run the map was made in). The map now names its run and is made again for a new one (0.6 s on Sulfur).
+- **AOB cheats (pchost 0.8):**
+  - **On at once.** pchost remembers where each pattern matched, as the module and offset (`aob_offsets.txt`), so a cheat in the game's own code turns on with one read the next time: 0.5 s after pchost starts on Trakonius, where it took 24 s or more. A pattern that moved (an update) is searched for in the game's own modules first, and that search is faster too (280 MB of code: 1.75 s before, 0.47 s now).
+  - **Mono method.** Make AOB hook fills in the method the code is in, with its parameter types when it has overloads, and the cheat keeps it (`FC0A0B02`). When the pattern is not found, pchost has the game compile that method and looks in its code, so a method the game has not run yet can be hooked before it runs. On Sulfur, "ammo loaded" in `Weapon::Shoot` waited for the first shot; with its method it went in through the method's code in 11 ms, tried after `Shoot` had already run once (a fresh start of the game, before the first shot, has not been tried yet).
+  - **Closing pchost takes its hooks out**, so the next pchost finds the game's bytes again (they used to stay hooked, and the next pchost looked for bytes that were no longer there). A hook left by a pchost that was killed is taken over by the next one (seen on Trakonius).
+  - **turn it on** in Make AOB hook starts unticked.
+- **pchost starts faster on a big game:** the memory map no longer holds up the Cheats tab and the cheat engine while it is read again (16 s while the game was loading).
+
 ## [0.13] - 2026-11-29
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.12) and **pchost 0.7b** for games on the PC (new: only the Files fix below; `breeze_mono.dll` is the same, keep it beside `pchost.exe`).
