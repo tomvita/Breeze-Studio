@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.15] - 2026-12-01
+
+Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.14) and **pchost 0.8a** for games on the PC (new: `pchost.exe` and `breeze_mono.dll`, keep them side by side). Enum names on a Unity Mono game need pchost 0.8a; with an older pchost those fields show numbers, as before.
+
+- **Enum values by name.** A field whose type is an enum shows its name beside the number: `currentControllerState  4 (Jumping)`, flags as `A|B` (`DeviceFlags  4560 (Native|DisabledInRuntime|...)`). **Edit value** on such a field opens the names in a list you can filter (type `jum`, Enter), or takes a number; **Make cheat** has a **Names...** button for its value. A field is read at its enum's own size: Sulfur's `EntityAttributes` is 2 bytes, read as 4 before.
+  - **Unity Mono games** (pchost 0.8a): the names come from the game's runtime (`mono enum`, new in pchost).
+  - **IL2CPP games**: the names come from the game's metadata as it sits in memory, read once a session (about 2 s on GRIME II). The map writes many enum fields only as `valuetype` (1,796 in GRIME II): Studio now finds their real type in the object's class, so those are named too. Checked on the metadata of seven IL2CPP games (versions 27, 29, 31 and Unity 6's 39) and live on GRIME II. A game whose metadata is protected shows numbers.
+- **Name the indexes by an enum** (right-click in an array opened from the field that holds it). Many games keep one value per enum entry in a plain array: Sulfur's player stats are `entityAttributes[60]`, which is `Stat_MaxHealth`. Pick the enum once and the rows read `[60] Stat_MaxHealth`, `[62] Stat_MovementSpeed`; it is kept for that field in the game's `index_enums.txt`, and **Make cheat** names the cheat after the row.
+- **The Cheats tab connects again by itself when pchost was restarted.** It kept the closed connection, so **Save to SD** and the list did nothing until **Reconnect**; now it reconnects once with the same address and code, does what was asked and reads the list again (tried with a real pchost restart).
+- **Replace cheat** (Make AOB hook, Hook here, Edit source) adds the cheat when it is no longer in the list, for example after pchost was restarted before **Save to SD**, instead of refusing.
+
 ## [0.14] - 2026-11-30
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.13) and **pchost 0.8** for games on the PC (new: `pchost.exe` and `breeze_mono.dll`, keep them side by side). Cheats with a Mono method (below) need pchost 0.8; an older pchost refuses them.
