@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.16] - 2026-12-01
+
+Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator and **pchost 0.8a** for games on the PC (both the same as in 0.15).
+
+- **RE Engine games (Capcom) in Objects.** Studio reads the game's own type database (version 78, Mega Man Star Force Legacy Collection): **Build map** reads the main module (about 220 MB, about 30 s on an emulator) and writes `re_field_map.txt` and `re_function_map.txt` to the game's folder; nothing new is needed on the console or the host, only a host that reads memory in bulk (an emulator, pchost). Then it works as the Unity view does: the class list, **with statics**, objects by pointer, arrays and lists, **has field**, **Find chain**, **Make cheat**, **Instances**, **Methods** and the Code tab's names. Statics sit at fixed places in main, so their cheats need no root. On Star Force 3 Find chain to the money (`app.rr3.Define.ZENNY_WORK`) took 2.1 s: `GAElement`1._Instance > Ex_cItemBag > mZennyMgr > mpWork`. Memory, Search and the Cheats tab's **What it does** name RE fields too.
+- **Memory names functions** for addresses in main's code, on every engine.
+- **Objects: the player's objects are marked (Unreal).** A class view walks three levels of object fields out from the player's pawn and controller (0.05 s on Trakonius), tags the player's object (`player: Pawn.CharacterRegistry`), lists it first and gives it the chain from main, so Open > field > **Make cheat** gets a full chain. **From the player** opens that route.
+- **has field keeps the objects.** A "has field" search on a class view hid every object row, leaving only the layout's row, which has nothing to open. The objects stay now, each showing the value of the field found (`Health=7FED727788C0 ...`).
+- **Cheats tab:**
+  - **Merge into** works on plain cheats too (no code patches): the picked cheat's code is added to the end of the named cheat, in one key block when both use the same key, and the picked one is removed.
+  - The code box shows a cheat's new code after a refresh when it changed elsewhere (an edit over PC connect, an id used again after a delete), unless it holds an edit you have not applied.
+  - The list is read as soon as the tab is shown, so a cheat made in Objects or Memory is there at once.
+  - The **Add as new** box now reads **new one on** (it never turned the picked cheat on).
+  - The cheat summary counts only 8-byte reads as pointer hops.
+- **Remote control** (127.0.0.1:6810, for scripts and AI helpers): an action that opens a dialog no longer stops Studio until the dialog is closed by hand; the reply names the dialog so `set`/`click` can answer it, and Windows message boxes are answered with the new `boxes` and `answer yes|no|ok|cancel`. `rows` lists rows past the first 60.
+
 ## [0.15] - 2026-12-01
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.14) and **pchost 0.8a** for games on the PC (new: `pchost.exe` and `breeze_mono.dll`, keep them side by side). Enum names on a Unity Mono game need pchost 0.8a; with an older pchost those fields show numbers, as before.
