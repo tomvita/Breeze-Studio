@@ -50,7 +50,7 @@ A release whose notes say "added" also got a newer emuhost or pchost after it ca
    and unzip it.
 2. In the emulator's settings, Debug: turn on **Enable GDB stub**.
 3. Start the game, then `emuhost.exe`. It prints the cheat file's path, for example
-   `...tmosphere\contents\<title id>\cheats\<build id>.txt`.
+   `...\atmosphere\contents\<title id>\cheats\<build id>.txt`.
 4. Put your cheat file there, with that name.
 5. Start Breeze Studio, connect to `127.0.0.1`, code `1234`, and open the **Cheats** tab. Every cheat
    starts off: double-click one to turn it on.
