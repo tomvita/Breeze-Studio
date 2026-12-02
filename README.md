@@ -44,6 +44,26 @@ Each [release](https://github.com/tomvita/Breeze-Studio/releases) has:
 
 A release whose notes say "added" also got a newer emuhost or pchost after it came out.
 
+## Cheats on an emulator or a PC game
+
+emuhost and pchost run the cheats themselves, with Breeze's cheat VM, so a Switch cheat file works on an
+emulator as on a Switch. Studio only manages them: once they are on, you can close it and play, as long
+as emuhost or pchost keeps running.
+
+- The cheat file goes under the host's SD folder, as on a Switch:
+  `atmosphere\contents\<title id>\cheats\<build id>.txt`. For emuhost that is the emulator's own SD card;
+  for pchost it is `pchost_sd` beside `pchost.exe`. Each prints the path when it attaches. In Studio:
+  Cheats > **Import .txt**, then **Save to SD**.
+- **Every cheat starts off** (dmnt on a Switch turns them all on). Turn them on in Studio's Cheats tab;
+  `toggles.txt` remembers them for the next run.
+- pchost also has a cheat window (**Ctrl+Alt+C**) and toggle keys (F1, F2, ... with a beep), for playing
+  without Studio.
+- ASM hook cheats need a recent emulator (Lichii, Eglantine from Performance build 7, or Eden newer than
+  v0.2.1). PC games take AOB code cheats instead (Make AOB hook, or Import CE table).
+
+The whole story is in the guide's
+[Playing with cheats on an emulator or a PC game](https://github.com/tomvita/Breeze-Beta/blob/master/docs/breeze%20studio.md#playing-with-cheats-on-an-emulator-or-a-pc-game).
+
 ## What you need
 
 - **Python 3** with Tk (the python.org installer for Windows includes it; on Linux `python3-tk`).
