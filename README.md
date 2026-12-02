@@ -44,25 +44,30 @@ Each [release](https://github.com/tomvita/Breeze-Studio/releases) has:
 
 A release whose notes say "added" also got a newer emuhost or pchost after it came out.
 
-## Cheats on an emulator or a PC game
+## Cheats on a Switch emulator
 
-emuhost and pchost run the cheats themselves, with Breeze's cheat VM, so a Switch cheat file works on an
-emulator as on a Switch. Studio only manages them: once they are on, you can close it and play, as long
-as emuhost or pchost keeps running.
+1. Download `emuhost_<version>.zip` from the [latest release](https://github.com/tomvita/Breeze-Studio/releases/latest)
+   and unzip it.
+2. In the emulator's settings, Debug: turn on **Enable GDB stub**.
+3. Start the game, then `emuhost.exe`. It prints the cheat file's path, for example
+   `...tmosphere\contents\<title id>\cheats\<build id>.txt`.
+4. Put your cheat file there, with that name.
+5. Start Breeze Studio, connect to `127.0.0.1`, code `1234`, and open the **Cheats** tab. Every cheat
+   starts off: double-click one to turn it on.
 
-- The cheat file goes under the host's SD folder, as on a Switch:
-  `atmosphere\contents\<title id>\cheats\<build id>.txt`. For emuhost that is the emulator's own SD card;
-  for pchost it is `pchost_sd` beside `pchost.exe`. Each prints the path when it attaches. In Studio:
-  Cheats > **Import .txt**, then **Save to SD**.
-- **Every cheat starts off** (dmnt on a Switch turns them all on). Turn them on in Studio's Cheats tab;
-  `toggles.txt` remembers them for the next run.
-- pchost also has a cheat window (**Ctrl+Alt+C**) and toggle keys (F1, F2, ... with a beep), for playing
-  without Studio.
-- ASM hook cheats need a recent emulator (Lichii, Eglantine from Performance build 7, or Eden newer than
-  v0.2.1). PC games take AOB code cheats instead (Make AOB hook, or Import CE table).
+Keep emuhost open while you play; you can close Studio. Quit emuhost with Ctrl+C.
 
-The whole story is in the guide's
-[Playing with cheats on an emulator or a PC game](https://github.com/tomvita/Breeze-Beta/blob/master/docs/breeze%20studio.md#playing-with-cheats-on-an-emulator-or-a-pc-game).
+## Cheats on a PC game
+
+1. Download `pchost_<version>.zip` from the [latest release](https://github.com/tomvita/Breeze-Studio/releases/latest)
+   and unzip it.
+2. Start the game, then `pchost.exe`, and type the number of the game in its list.
+3. Put your cheat file in the folder pchost prints (the cheat window's **Open cheat folder** opens it).
+4. Tick the cheats you want in pchost's cheat window. **Ctrl+Alt+C** shows or hides it.
+
+Studio is not needed for this. Keep pchost open while you play; quit it with Ctrl+C.
+
+More in the guide: [Playing with cheats on an emulator or a PC game](https://github.com/tomvita/Breeze-Beta/blob/master/docs/breeze%20studio.md#playing-with-cheats-on-an-emulator-or-a-pc-game).
 
 ## What you need
 
