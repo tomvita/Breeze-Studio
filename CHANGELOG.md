@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.17] - 2026-12-03
+
+Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.16) and **pchost 0.8b** for games on the PC (new: `pchost.exe`; `breeze_mono.dll` is the same as in 0.8a, keep them side by side). Held keys on AOB cheats and the XMM registers need pchost 0.8b.
+
+- **Hold-to-use code cheats on PC games.** **Condition key...** in the Cheats tab now works on an AOB code cheat (pchost 0.8b). The hook goes in once when the cheat is turned on; after that its jump is in the game's code only while every button of the key is held (XInput pad), and the game's own bytes are back the rest of the time, reusing the same cave. In Dawn of War IV, holding L+R put the jump in and took it out three times on the same cave. **What it does** names the key and whether it is held now. The key is one more word after the last block (`80000080` = R), documented in pchost's README.
+- **pchost no longer freezes from a click in its window.** A click in pchost's console started a text selection, and Windows holds every line a program prints while one is open. The cheat thread waited inside that print while holding the cheat engine's lock, so the cheat window and every `cheats` command waited too, until Esc. pchost 0.8b turns QuickEdit off; right-click > Mark still selects.
+- **Unsaved cheats are no longer lost when a key is set.** pchost reloaded every cheat from the SD whenever any of its files changed, so **Auto keys** (which writes `hotkeys.txt`) dropped the cheats added but not yet saved. Now `hotkeys.txt` reloads only the keys, the roots files only the roots, and only the cheat file or `toggles.txt` reload the cheats.
+- **Find chain goes through dictionaries and nested arrays** (IL2CPP):
+  - The function map writes a dictionary's generic arguments without `*`, so Find chain followed no `Dictionary` of objects. It also rated every class with a dictionary field as two steps from the target, and its level-by-level walk spent its 40,000-object budget before reaching the target. It now walks best-first. Dawn of War IV's requisition (`Battle > _resourceSystem > Dictionary > Dictionary > Balance`) is found in 0.1 s, where before nothing was found.
+  - A value in an array held by another array (an ECS table's `_storages`) is climbed up to 3 arrays to the object that owns it.
+  - A failed search says so on its Results page, instead of "Finding chains to..." for ever.
+- **Instances on a struct class** (a value type, such as an ECS component: Dawn of War IV's `Health`) lists the values in its arrays, one row per element that is not all zero, with the same columns and **where** filter. Both Instances views find objects through the host's pointer index: Health went from 55 s to 18 s, Unit from 37 s to 19 s.
+- **Memory:**
+  - A `List`1` shows its fields; before, only klass and monitor showed (the map's open generic has every field at +0, so the class is now read from the object itself).
+  - A `String` shows its whole text.
+  - The address box no longer overwrites what is being typed.
+  - **Make cheat** shows a float value as a float.
+- **Code:**
+  - **Bookmarks:** Ctrl+B (or right-click > **Bookmark this line**) shades a line and keeps it for this build. **Bookmarks...** lists them to jump back to.
+  - At a break on a PC game, **Float** shows the XMM registers (`v0` to `v15`, `v0` being `xmm0`), read with pchost's new `held v`.
+
 ## [0.16] - 2026-12-01
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator and **pchost 0.8a** for games on the PC (both the same as in 0.15).
