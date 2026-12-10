@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.18] - 2026-12-11
+
+Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator and **pchost 0.8b** for games on the PC (both the same as in 0.17).
+
+- **Memory: tandem mode, two records side by side.** Right-click a row > **Open in tandem** (or **Open what it points at in tandem**), or **Tandem...** on the bar, opens a second view beside the first. Every tab's address menu has **Open in tandem** too, and so does the Code tab's instruction watch. Each view shows the same range of its own record, with the first view's rows and types, so each row has its pair beside it. A value that differs is marked red in both views, the tandem's bar counts them (`5 of 14 values differ`), and **Next difference** steps through them. Pages, scrolling and the picked row move together. With **move together** on, following a pointer and ◀ / ▶ do the same in both views, so two objects of a class can be walked step by step.
+- **Names for native Switch games.** Code > More > **Names from RTTI** names a game that keeps no symbols, from its C++ RTTI: each virtual function becomes `Class::vfN`, and each class gets a line in `object_names.txt`. It writes `native_function_map.txt`, which the Code, Memory and Watch tabs read. DK Bananza: 3,959 Havok / nn functions and 779 classes in 1.2 s. Right-click > **Name this function...** adds a name by hand. Hand names win over made ones and are kept when the RTTI names are made again.
+- **`object_names.txt` takes `class M+<vtable> Name` lines,** for games with no names in memory (DQM The Withered World): a type pointer is named outright, relative to main, so it holds across runs. Memory's names and field labels then attach to those objects.
+- **Hook here (ASM cheats):**
+  - When main's code has no room left at its end, the cave goes in the free tail of the module just below main (written as Breeze's Add ASM does, shown as `M-3D30`). DQM The Withered World has only 0x80 free bytes there; 18 of its cheats were made this way.
+  - **Off** (and Turn off all) puts the game's instruction back for any Hook here cheat. Before, only the code-patch block form got it back, and other hook cheats kept running their cave after Off.
+  - **Edit source > Replace** keeps a cheat's key condition and its block form. **Add as new** adds the edited script as a new cheat in a fresh cave, and leaves the old one as it was.
+  - `adr xN, <number>` (and to a `name = value` constant) is assembled right. Keystone gets it wrong at any base.
+  - **Edit source** on a code-patch block cheat opens its patches as instructions. **Replace** keeps the cheat's id, key and other lines, and puts the game's word back where a patch was dropped.
+- **AOB hooks on PC games:**
+  - **Check** finds a cheat's own hook while it is on, instead of saying the pattern is not in the game's code.
+  - **Check** refuses a cave that leaves the stack moved differently from the bytes it replaced, and names the instruction to keep. A hook that swallowed an `add rsp, 0x28` crashed Serious Sam Fusion.
+  - **Edit source** no longer opens an older source left under the cheat's name.
+- **Unreal:** UE 5.6 arrays open (the inventory of The Adventures of Elliot was `TArray<?>`). Memory names array elements (`Items[12].Num`) and an FName field's text. The fields of a struct too big to unfold are named in Search, Memory and Field view.
+- **Watch:**
+  - After a game restart the code under a row is read at main's new base.
+  - **Called from** skips a return address inside the function itself.
+  - **Clear** works on a PC game.
+- **Remote control:** `rows` reads the Code window's listing; `select` picks several rows, or a row by a name with spaces.
+
 ## [0.17] - 2026-12-03
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.16) and **pchost 0.8b** for games on the PC (new: `pchost.exe`; `breeze_mono.dll` is the same as in 0.8a, keep them side by side). Held keys on AOB cheats and the XMM registers need pchost 0.8b.
