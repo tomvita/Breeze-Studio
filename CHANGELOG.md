@@ -24,6 +24,10 @@ Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), 
   - **Clear** works on a PC game.
 - **Remote control:** `rows` reads the Code window's listing; `select` picks several rows, or a row by a name with spaces.
 
+### Updated on Dec 11
+
+`pc_app.zip` replaced: with **move together** on, **Back** (and the mouse's back and forward buttons) in Memory's tandem mode now moves both views. Before, it moved only one, and the two then showed different records.
+
 ## [0.17] - 2026-12-03
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.16) and **pchost 0.8b** for games on the PC (new: `pchost.exe`; `breeze_mono.dll` is the same as in 0.8a, keep them side by side). Held keys on AOB cheats and the XMM registers need pchost 0.8b.
