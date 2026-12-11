@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.19] - 2026-12-11
+
+Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator and **pchost 0.8b** for games on the PC (both the same as in 0.18).
+
+- **Objects (Unreal): offsets from the object, and a sub offset column.**
+  - **offset** is now always counted from the object's start, the same number the Memory tab gives. In Professor Layton and the New World of Steam, `TotalPoint` is `+238` in `SaveGameUserData`. Before, a field inside a struct showed its offset in that struct (`+0`).
+  - The new **sub offset** column breaks it down one struct at a time: `+80+1B0+8+0` is `SaveUserData` at +80, `SaveDataBasicData` at +1B0 in it, `BasicParam` at +8, then `TotalPoint`. It shows when a row is inside a struct.
+  - Structs inside structs unfold in place up to 6 levels deep (it was 2). Only a struct of more than 120 fields opens on its own, and that view keeps both offsets and names the object it is in.
+- **Find chain on a value inside a struct (Unreal).** Find chain finds the chains to the object that holds the value, then adds the value's offset. In Professor Layton, `TotalPoint` came out as `OwningGameInstance > m_GameManagerInstanceList > [+50] > m_CurrentSaveGameUserData > SaveUserData.SaveDataBasicData.BasicParam.TotalPoint`. Before, in a struct opened on its own, it said "pick a row that points at an object".
+- **Objects no longer stops responding after an Unreal Find chain on a value.** Saving the result page failed, and from then on Back, From the player and every new view did nothing until Studio was restarted. It also left the saved Find chain pages (`studio/views/<TID>.results.json`) cut short. The page is now saved whole, and an error in a view shows in the status line instead of stopping the tab.
+- **Field view right after Studio starts (Unreal).** Sent before the class list was read (Bookmarks > Field view at once), it failed. It now waits for the list, and the status line counts the seconds.
+- **Export a list to a text file.** Right-click in Objects, Results, Memory, Search's candidates, Pointers, Instances, a Bookmarks group or a Watch page > **Export ... to a text file**. It writes the title and the rows shown, columns lined up, to a `.txt` file you pick (`studio/views/exports` by default).
+- **Remote control:** `stacks` shows where each of Studio's threads is; `send <tab> <method> [args]` does what a tab's link menu does.
+
 ## [0.18] - 2026-12-11
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator and **pchost 0.8b** for games on the PC (both the same as in 0.17).
