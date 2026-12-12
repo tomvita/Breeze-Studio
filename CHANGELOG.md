@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.20] - 2026-12-12
+
+Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator and **pchost 0.8b** for games on the PC (both the same as in 0.19).
+
+- **Memory: several tandems at once.** **Open in tandem** now adds a view beside those already open instead of replacing the one there, so you can compare three or more records side by side.
+  - A value that differs from the first view's is marked red, and each tandem counts its own.
+  - **move together** is set per tandem: one with it off stays where it is while the others follow a pointer, ◀ / ▶ or Back with you.
+  - **✕** closes one tandem. **Closed tandems ▾** opens it again, also the next time you play (the last 25 of each game build are kept).
+  - **insert next to original** puts a new tandem right after the view it was opened from, instead of at the end.
+- **Hook here (ASM cheats on a Switch or an emulator): more room for code caves.**
+  - When main's code has no room, the cave goes in the free end of another code module in reach (sdk, subsdk), and last in the one below main. A cave in sdk or subsdk has not been run in a game yet: if such a cheat does not work, tell us, and use `cave_start` to place it elsewhere.
+  - Gaps between the other cheats' caves are filled first, and a deleted cheat's space can be used again without restarting the game. The exceptions wait for a restart: its hook still jumps there, its code calls a game function, or Studio cannot tell what the code left there is.
+  - **`cave_start = 0x1234`** on a line of the script puts the cave at that address, as in Breeze. Studio warns when another cheat writes there too, or when it is over the game's own code.
+  - Where the free space starts is shared with Breeze (`cave_floor.txt` in the game's folder).
+- **Two cheats no longer get the same cave.** It happened when you pressed **Add cheat** twice, or had two Hook here windows open.
+- **Cheats tab: Delete puts the game's instruction back** for an ASM cheat made with Hook here. Before, a cheat deleted while it was on kept running until the game restarted.
+
 ## [0.19] - 2026-12-11
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator and **pchost 0.8b** for games on the PC (both the same as in 0.18).
