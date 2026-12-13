@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.21] - 2026-12-13
+
+Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.20) and **pchost 0.8c** for games on the PC (new).
+
+- **Studio says so when another Studio is already open (Windows).** Starting a second one lists the open windows, with the host and game each is on:
+  - **Switch to it** brings the picked one to the front.
+  - **Close it and open here** closes it, then opens the new one.
+  - **Open another** keeps both, for a Switch and a PC game at once.
+  - `python breeze_studio.py --new` opens another without asking.
+- **Closing Studio ends its process when it was started without a console (`pythonw`).** Before, it could keep running with no window, still connected to the game.
+- **pchost 0.8c: roots on a game with no cheats yet.** Saving a root (a pointer base that is found again every run) failed with "cannot write" until the game had a saved cheat. The game's cheats folder is now made first.
+- **Remote control:** each open Studio gets its own port (6810 to 6819). `studio_remote.py studios` lists them, `--game <words of the title>` or `--port <n>` picks one, and with several open it asks which instead of using the first.
+
 ## [0.20] - 2026-12-12
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator and **pchost 0.8b** for games on the PC (both the same as in 0.19).
