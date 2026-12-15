@@ -52,8 +52,10 @@ A release whose notes say "added" also got a newer emuhost or pchost after it ca
 3. Start the game, then `emuhost.exe`. It prints the cheat file's path, for example
    `...\atmosphere\contents\<title id>\cheats\<build id>.txt`.
 4. Put your cheat file there, with that name.
-5. Start Breeze Studio, connect to `127.0.0.1`, code `1234`, and open the **Cheats** tab. Every cheat
-   starts off: double-click one to turn it on.
+5. Tick the cheats you want in emuhost's cheat window (from 0.7; **Ctrl+Alt+C** shows or hides it), or
+   start Breeze Studio, connect to `127.0.0.1`, code `1234`, and double-click one in the **Cheats** tab.
+6. On the controller, **Minus+Plus** pauses the game and opens the cheat list over it (the pad menu):
+   Up / Down, **A** to switch a cheat, **B** back to the game.
 
 Keep emuhost open while you play; you can close Studio. Quit emuhost with Ctrl+C.
 
@@ -64,6 +66,9 @@ Keep emuhost open while you play; you can close Studio. Quit emuhost with Ctrl+C
 2. Start the game, then `pchost.exe`, and type the number of the game in its list.
 3. Put your cheat file in the folder pchost prints (the cheat window's **Open cheat folder** opens it).
 4. Tick the cheats you want in pchost's cheat window. **Ctrl+Alt+C** shows or hides it.
+5. On an XInput controller, **Select+Start** pauses the game and opens the cheat list over it (the pad
+   menu, from 0.9): Up / Down, **A** to switch a cheat, **B** back to the game. Use a borderless or
+   windowed game: nothing shows over exclusive fullscreen.
 
 Studio is not needed for this. Keep pchost open while you play; quit it with Ctrl+C.
 

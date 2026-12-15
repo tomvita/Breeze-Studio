@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.22] - 2026-12-15
+
+Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.7i** for an emulator (new) and **pchost 0.9j** for games on the PC (new: `pchost.exe`; `breeze_mono.dll` is the same as in 0.8c, keep them side by side).
+
+- **Pad menu: the cheats from the controller (pchost 0.9j, emuhost 0.7i).** **Select+Start** (Minus+Plus on a Switch pad, and in emuhost), held by themselves, pauses the game and shows the cheat list over it, large and on top, while the game keeps the focus:
+  - Up / Down (or the left stick) move, LB / RB (L / R) a page, **A** switches the cheat, **X** turns them all off, **B** or the combo again goes back to the game.
+  - The game goes on only once every button is let go, so the button that closed the menu does not reach it, and the cheat window is hidden again.
+  - The combo opens the menu only when nothing else is held, so a game move that holds more buttons opens nothing, and an emulator's L / R + Plus + Minus hotkeys stay its own.
+  - The window's **Pad menu:** button sets another combo: click it, press any button, then hold the combo until two seconds run out. It is kept in `pad_menu.txt` beside the exe.
+  - It needs a borderless or windowed game: nothing shows over exclusive fullscreen. pchost reads XInput pads; emuhost reads the game's own input memory, so any controller the emulator takes works.
+- **emuhost has the cheat window too (0.7):** a check box per cheat, **Ctrl+Alt+C** to show or hide it, so cheats can be played without Studio.
+- **Toggle keys on a pad are Select + a button**, written `Pad Select+Up` (was `Pad Back+`; the old name is still read).
+- **Icons of their own:** Studio (blue) no longer shows Python's icon in the taskbar, and pchost (green) and emuhost (purple) have theirs built in; `breeze_studio.ico` is for a shortcut.
+- **pchost 0.8f: several AOB cheats in a big exe.** Windows hands out memory 64 KB at a time, and Black Myth: Wukong has a single free place near its code: the first hook took it and the other cheats could not go in. The caves now share one 64 KB pool. **Make AOB hook** keeps what you typed when a pattern search ends late.
+- **pchost 0.8e: Unreal maps of a protected exe** whose code is mapped read-write-execute (Black Myth: Wukong): no object passed the map's checks before, and a DLL's object was taken for GWorld.
+- **pchost 0.8d: a read/write watch shows a write that leaves the same value as W** (it showed R).
+- **Unreal Find chain follows 64 holders a level** (was 16) with the host's pointer index: Guns of Eschaton's save object, with about 100 holders, had no chain before.
+- **Unreal Field view finds array items:** an address inside a TArray or TMap builds the pointer index (about 17 s on a 13 GB game) instead of a 30 s scan that found the array by luck. Search names the field (`BP_Inventory_C.AllItems[21].Amount`, was `+? in AllItems`), and so does Memory once the array was found.
+- **The cheat window** sizes itself when the game has no cheats yet too, and has a **Pad menu:** button.
+
 ## [0.21] - 2026-12-13
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.6a** for an emulator (the same as in 0.20) and **pchost 0.8c** for games on the PC (new).
