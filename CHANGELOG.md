@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24] - 2026-12-16
+
+Use with Breeze **beta129.08** (new: the Unreal profile scan fix below), **emuhost 0.7k** for an emulator (new) and **pchost 0.9m** for games on the PC (new: `pchost.exe`; `breeze_mono.dll` is the same as in 0.8c, keep them side by side).
+
+- **Objects (Unreal): a profile with the wrong name offset still opens.** The Unreal profile scan could store the wrong place for an object's name (`UObject.NamePrivate`), where every object reads "None", and the Objects tab then stopped with "GWorld holds no World object now". Studio now checks the offset on the World class and tries the usual ones when it does not read "World". On The Invincible (UE4, in Lichii) the profile said +0x2C; Studio uses +0x18 and lists 105,853 objects of 3,279 classes.
+- **The scan itself is fixed** in pchost 0.9m, emuhost 0.7k, Lichii and Breeze beta129.08: a name index 0 counts as "None" whatever number follows it, so that offset no longer wins. In Lichii at the game's main menu, the scan before the fix wrote +0x2C and the fixed one +0x18.
+
 ## [0.23] - 2026-12-16
 
 Use with Breeze **beta129.07** (new: a Switch's Cheats screen and PC connect `cheats off` write a cheat's off value too; with an older Breeze only Studio's own Off does), **emuhost 0.7j** for an emulator (new) and **pchost 0.9l** for games on the PC (new: `pchost.exe`; `breeze_mono.dll` is the same as in 0.8c, keep them side by side).
