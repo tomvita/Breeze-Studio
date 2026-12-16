@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.23] - 2026-12-16
+
+Use with Breeze **beta129.07** (new: a Switch's Cheats screen and PC connect `cheats off` write a cheat's off value too; with an older Breeze only Studio's own Off does), **emuhost 0.7j** for an emulator (new) and **pchost 0.9l** for games on the PC (new: `pchost.exe`; `breeze_mono.dll` is the same as in 0.8c, keep them side by side).
+
+- **Make cheat: Off value.** A cheat that sets a value (a speed, a multiplier) left the game holding it after it was turned off. The Make cheat box (Objects, right-click a value) now has an **Off value**, filled in with the value read now (the game's own); clear it for none. Turning the cheat off writes it once, at the place the chain reaches then. It goes in the cheat as a block that never runs (`C046E5E0` ... `20000000`), so other cheat tools skip it. A copy cheat (`= Field`) starts with none.
+  - Studio's **Off** and **Turn off all** write it, and so do Breeze beta129.07, Lichii, emuhost 0.7j and pchost 0.9l when the cheat goes off any other way.
+  - On Eclipse: Edge of Light (in Lichii): Move speed x2 holds 3.0; turned off, the game's 1.5 is back.
+- **PC connect `cheats off` puts code patches back** in emuhost 0.7j and pchost 0.9l (and Lichii, Breeze beta129.07): turning a code-patch cheat off with `cheats state <id>:off` used to leave the patch in the game; only Studio's Off and Breeze's second press put the instruction back.
+- **Objects: PlayMaker FSMs (Unity).** A game built with PlayMaker (state machines instead of C# code) keeps many values in the machines' variables. The **PlayMaker FSMs** button lists the shared variables and each machine running now with its active state and variables (`float speed`, `bool inRecallZone`), with live values and a chain for Make cheat. On Eclipse: 76 machines and 73 variables.
+- **pchost 0.9k: a game whose window has no title** is in the program list as "(no title)" (Wartales).
+
 ## [0.22] - 2026-12-15
 
 Use with Breeze **beta129.04** or later (nothing on the Switch needs changing), **emuhost 0.7i** for an emulator (new) and **pchost 0.9j** for games on the PC (new: `pchost.exe`; `breeze_mono.dll` is the same as in 0.8c, keep them side by side).
