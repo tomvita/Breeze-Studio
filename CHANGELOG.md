@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.25] - 2026-12-19
+
+Use with Breeze **beta129.09** (new: two cheat update fixes), **emuhost 0.7k** for an emulator and **pchost 0.9m** for games on the PC (both the same as in 0.24, re-attached here).
+
+- **Off values in every Make cheat.** The Make cheat dialogs of Objects, Memory, Pointers and Bookmarks share one row: "When turned off, write:" with the value read now, a tick to leave it out and Edit... to change it. A "= Field" value leaves it out by itself.
+- **Cheats tab: an Off line.** The picked cheat's off value, with Add off value..., Change... and Remove. Add reads the current value at the cheat's last store. The What it does lines name the off block.
+- **Objects: pick fields to show on a row, as Breeze's field view.** Extract: pick fields... starts a session from any object of a chain; Space or the menu picks a field, also several levels down, and with "also on the objects in between" every level of the chain shows it. A `*` marks a field shown in some type's rows; a click on the `*` removes it everywhere.
+- **Objects: a chain bar from main.** Under the title, `main+8B1C370 > _playerStats > ...`: each part opens its object with the cursor on the field the chain goes on through; right-click for Memory and Copy chain.
+- **Objects: the what column explains itself.** Hover over the shown values to see each one with the fields it is read through; double-click one to open its object on that field; right-click one for Make cheat of that value. With several rows picked, Make cheat makes one for each: edit the first, the others follow (the row's word in the name changes, each keeps its own off value).
+- **Objects: Back and Forward keep the row.** The picked row is picked again and scrolled into view (it was scrolled just out of sight).
+- **Objects (Unity): a struct's fields show their offset from the object**, with a sub offset, as Unreal does.
+- **Cheats: Cut (-) / Paste (+) stack** as on Breeze's Cheats screen; a 5-type load's form 3 reads as `[region+S+A]`, as the cheat VM does.
+- **Edit source** rebuilds a Hook here script from an ARM hook cheat's words when it has no saved source.
+- **Code: the register panel has a right-click menu** on its addresses (Open in Memory, Follow pointer, Go to code, change, copy); a double-click edits the value in the multi-type pop-up.
+- **Files: Take screenshot (F12)** saves the game's screen as a 720p JPEG in the PC panel's folder.
+- Game folders are named as Breeze names them (":" dropped, not "_"). After a lost connection the tabs connect again (field names had gone blank).
+
 ## [0.24] - 2026-12-16
 
 Use with Breeze **beta129.08** (new: the Unreal profile scan fix below), **emuhost 0.7k** for an emulator (new) and **pchost 0.9m** for games on the PC (new: `pchost.exe`; `breeze_mono.dll` is the same as in 0.8c, keep them side by side).
