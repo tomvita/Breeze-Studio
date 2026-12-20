@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.26] - 2026-12-20
+
+Use with Breeze **beta129.10** (new: PC connect stays fast with Studio connected to a Switch), **emuhost 0.7k** for an emulator and **pchost 0.9m** for games on the PC (both the same as in 0.25, re-attached here).
+
+- **Studio on a Switch is fast with Breeze beta129.10.** With Studio connected, a long reply from Breeze could take minutes (Edit source on a hook cheat about 3.5 minutes, `maps` up to 123 s); with beta129.10 Edit source opens in 3 s and memory reads are as fast as with no Studio. Nothing to change in Studio: update Breeze.
+- **Screen tab: the screen is captured only while it is shown.** It captured whenever Studio's window was in front, whichever tab was shown, so the Switch kept making about 15 pictures a second nobody saw. Now it captures while the Screen tab is shown or is a window of its own, and while recording; switching back resumes it at once.
+
 ## [0.25] - 2026-12-19
 
 Use with Breeze **beta129.09** (new: two cheat update fixes), **emuhost 0.7k** for an emulator and **pchost 0.9m** for games on the PC (both the same as in 0.24, re-attached here).
