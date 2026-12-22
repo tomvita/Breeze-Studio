@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.28] - 2026-12-22
+
+Use with Breeze **beta129.10**, **emuhost 0.7k** for an emulator and **pchost 0.9m** for games on the PC (all three the same as in 0.27, re-attached here).
+
+- **Merge read + write takes several reads and writes their sum.** Pick the write and every read (ctrl-click): `the_health = the_max_health + the_max_health_add`. Studio asks whether to add them as floating point (float / double: a GameMaker real, a Unity float) or as integers. Each extra read gets a register no picked cheat uses, and a read that shares the write's chain still walks it once. On The Slormancer the hero's full health is the_max_health (566) + the_max_health_add (104) = 670, which the merged cheat computes.
+- Float math needs a cheat VM that has it: Breeze's dmnt, Lichii, emuhost and pchost do; Eden's does not.
+- **What it does reads float math:** `98AEE0D0` shows as `R14 = R14 +f R13` with the sum.
+
 ## [0.27] - 2026-12-22
 
 Use with Breeze **beta129.10**, **emuhost 0.7k** for an emulator and **pchost 0.9m** for games on the PC (all three the same as in 0.26, re-attached here).
