@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.27] - 2026-12-22
+
+Use with Breeze **beta129.10**, **emuhost 0.7k** for an emulator and **pchost 0.9m** for games on the PC (all three the same as in 0.26, re-attached here).
+
+- **GameMaker games (YYC) in the Objects tab.** Every object's instances with their variables by name, typed by what they hold (real, int, bool, string, array, struct), arrays opened as rows, values edited in place, and a chain to each. Tried on The Slormancer in Lichii.
+- **GameMaker: Make anchor.** An instance has no pointer from main, so its chains broke with every room. Right-click a variable > *Make anchor: this object from main* hooks one of the object's per-frame events to park the instance at a free slot after main's data, and adds a clear cheat that is kept last; from then on the object's chains, and Make cheat, start at `[main+slot]`, and a cheat through it writes only while that instance exists.
+- **GameMaker names elsewhere:** Search candidates are labelled `obj_hero_mage.the_mana`, `global.gold`; the Memory tab names variables and maps on its page; the Watch and Code tabs name GML functions (`gml_Object_obj_hero_mage_Draw_64`) and the instruction watch's "what it is" column names the instance; the Cheats tab's What it does names each hop and the variable written.
+- **Cheats: Change to read and Merge read + write.** Right-click a cheat's store line > *Change to read* makes it load that place into its register instead. Pick that cheat and a write (ctrl-click) and press *Merge read + write* under the list: one new cheat, off, that writes the one field with the other (`the_health = the_max_health`), walking the chain they share once.
+- **Links between tabs move to the other tab only when it can show the place.** When it cannot (an address that is not readable, a value that is no variable), Studio beeps and says why in red above the tabs, and stays where you were.
+- **Watch: several data watches tell their rows apart:** an address column, a *show* box (the newest watch, all watches, or one), older rows in grey.
+- Set the cap / Make cheats (attributes) are greyed out on rows that are not Unreal GAS attributes (choosing them there did nothing).
+
 ## [0.26] - 2026-12-20
 
 Use with Breeze **beta129.10** (new: PC connect stays fast with Studio connected to a Switch), **emuhost 0.7k** for an emulator and **pchost 0.9m** for games on the PC (both the same as in 0.25, re-attached here).
