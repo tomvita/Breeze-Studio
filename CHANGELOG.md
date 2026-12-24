@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.29] - 2026-12-24
+
+Use with Breeze **beta129.11**, **emuhost 0.7l** for an emulator and **pchost 0.9n** for games on the PC (all three are new).
+
+- **Search: the next step is type and Enter.** A target's row starts with the condition that made its file, so for the usual second search you type the new value and press **Enter**. Enter works in New target too. **Step all** steps only the rows whose value is typed (or whose mode you picked).
+- **Search: `==*A` and `==**A` are second and third in the list, and say what they found.** They look for A as u32, f32 and f64 at once, so these targets no longer read `u32`: a new **type** column gives each candidate's type, and Set, Inc, Revert, Hold, Bookmark and the batch buttons write in it. Before, a float of 100 showed as 1120403456. When they find nothing, Studio reminds you to try `u16`, then `u8`, which they leave out.
+- **Search: a target can change its data type** from the next step on, with the box on its row.
+- **Files: sort and View.** The newest file is first; click Name, Modified or Size to sort. **View (F3)** or a double-click shows a text file from either side. The times of a Switch's files need Breeze beta129.11.
+- **Build saved:** Studio keeps a copy on this PC of the code, maps and cheats of every game build that has cheats, because moving cheats after an update needs the old build. The strip's right end shows it, and turns it off.
+- **Essentials file (prototype):** a small file per game with what is needed to find its cheats again after an update, to share instead of the whole build. Switch games only, Unity best; needs numpy.
+- **Cheats that can't run are named** instead of silently stopping the ones after them, in emuhost and pchost too.
+- **Unity maps of another game version are refused** in the Objects tab.
+- The window no longer jumps by a few pixels every 3 seconds.
+
+Not tried yet: emuhost 0.7l with an emulator (it builds, and its core passes its tests), and Studio 0.29 with a real Switch.
+
 ## [0.28] - 2026-12-22
 
 Use with Breeze **beta129.10**, **emuhost 0.7k** for an emulator and **pchost 0.9m** for games on the PC (all three the same as in 0.27, re-attached here).
