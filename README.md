@@ -4,6 +4,9 @@ Breeze on your PC: one window, with a tab for each kind of work. It talks to Bre
 Wi-Fi, to a game in an emulator (the Lichii fork, or any yuzu-family emulator through emuhost), or to
 a game running on the PC itself through pchost.
 
+**New here? Start with the [Breeze Guide](https://tomvita.github.io/Breeze-Guide/)**: installing the tools, using cheats and making your
+first cheat, step by step. Questions and problems: [report them there](https://tomvita.github.io/Breeze-Guide/report.html).
+
 This repository holds Studio's releases. Breeze itself is released on
 [Breeze-Beta](https://github.com/tomvita/Breeze-Beta/releases); each Breeze release note names the
 Studio release to use with it, and each Studio release names the Breeze it needs.
