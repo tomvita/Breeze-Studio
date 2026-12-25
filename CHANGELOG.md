@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.30] - 2026-12-25
+
+Use with Breeze **beta129.12**, **emuhost 0.7m** for an emulator and **pchost 0.9o** for games on the PC (all three are new; only Roughly needs them).
+
+- **Search: every step is kept.** Beside the candidates, a **Steps** list shows each step of the target with its condition, how many it left, the time and a **picture of the game** at that moment. Pick a step to see its candidates; **Undo** goes back one step at a time.
+- **Search: Split.** All HP were 100, now some are 50 and others 45: split off each group as a target of its own, and the step stays as it is. **Split by type** does it for `==*A` and `==**A`, one target each for u32, f32 and f64.
+- **Search: Use as B** puts any kept step in `SAMEB`, `DIFFB`, `B++`, `B--` or `NotAB`: `hp:1` is step 1 of `hp`. The steps in use are marked yellow.
+- **Search: Roughly and RoughlyB**, for a bar without a number. "It is about halved" is `50` (it takes 40 to 60) or a range, `45-55`: 100 -> 50 stays, 100 -> 1 and 100 -> 99 go, which `--` keeps. RoughlyB compares with a B step, so with B made at a full bar you type what the bar shows.
+- **Search: compare the screen and measure a bar.** Under the picture, **Compare with now, measure a bar...** shows a step's picture beside the game as it is now, with zoom and **only what changed**. Drag a box over a bar and it tells how full the bar is in both; **Use in Roughly** puts that into the next step. It works on bars that fill right, left, up or down. Check the yellow line on a shiny or patterned bar, and compare an XP bar within one level.
+
+Kept steps take 16 bytes a candidate on the SD card; the list's title shows the total, and right-click deletes a step's file. Pictures stay on this PC.
+
+Tried with a Switch game in Lichii and with a test program in pchost. Not tried yet: emuhost 0.7m with an emulator (it builds), Studio 0.30 with a real Switch, and a search step from a measured bar in a real game.
+
 ## [0.29] - 2026-12-24
 
 Use with Breeze **beta129.11**, **emuhost 0.7l** for an emulator and **pchost 0.9n** for games on the PC (all three are new).
