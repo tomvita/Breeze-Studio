@@ -26,7 +26,7 @@ Studio release to use with it, and each Studio release names the Breeze it needs
 | a Switch | open Breeze, turn on Settings > PC connect (same network as the PC) | the IP Breeze shows | the code Breeze shows |
 | the Lichii fork from tomvita | Configure > Debug > Enable PC connect, start a game | `127.0.0.1` | the code shown there |
 | another yuzu-family emulator including Lichii | turn on Enable GDB stub in its Debug settings, start the game, then `emuhost.exe` (`emuhost_<version>.zip`) | `127.0.0.1` | `1234` |
-| a game on this PC (64-bit Windows) | start the game, then `pchost.exe` (`pchost_<version>.zip`) | `127.0.0.1` | `1234` |
+| a game on this PC (64-bit Windows; the game may be 32-bit) | start the game, then `pchost.exe` (`pchost_<version>.zip`) | `127.0.0.1` | `1234` |
 
 The address and code are remembered. If Connect fails, the Start page says what to check:
 "nothing answers" means nothing is listening yet (step 4's "First" column), "no answer" means the IP or
@@ -41,7 +41,8 @@ Each [release](https://github.com/tomvita/Breeze-Studio/releases) has:
 - **`emuhost_<version>.zip`**: `emuhost.exe`, for a game in an unchanged emulator of the yuzu family
   (from 0.6, released here; 0.5 was in Breeze beta129.04). Turn on the emulator's GDB stub, start the
   game, then emuhost; connect Studio to 127.0.0.1, code 1234.
-- **`pchost_<version>.zip`**: `pchost.exe`, for games on the PC (64-bit Windows). Start the game,
+- **`pchost_<version>.zip`**: `pchost.exe`, for games on the PC (64-bit Windows; from 0.9p
+  the game may be 32-bit). Start the game,
   then pchost; connect Studio to 127.0.0.1, code 1234. From 0.7 it holds `breeze_mono.dll` too
   (Unity Mono games): keep it beside `pchost.exe`.
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.31] - 2026-12-25
+
+Use with Breeze **beta129.12**, **emuhost 0.7m** for an emulator (both the same as with 0.30, emuhost re-attached here) and **pchost 0.9p** for games on the PC (new, needed for 32-bit games).
+
+- **32-bit PC games.** pchost now attaches to a 32-bit program as well (its list marks one "(32-bit)"), and Studio follows by itself: search, pointer scan, pointer cheats, watches, breakpoints, the Code tab and AOB code cheats. Pointers are 4 bytes and registers are `eax` to `edi`.
+- **Make AOB hook on a 32-bit game** turns the whole addresses in the game's code, which change at each start, into wildcards in the pattern, and warns when an instruction you replace has one.
+
+Limits on a 32-bit game: it has no list of its functions, so Studio finds them by the calls to them and a few can be missing. The Unity and Unreal object views, the Mono maps and the `ptr` / `~ptr` search conditions are for 64-bit games. Windows itself must still be 64-bit.
+
+Tried on BioShock Remastered: a pointer scan, data watches, breakpoints and stepping, pointer cheats, and a moon jump made with an AOB hook. No other 32-bit game was tried yet.
+
 ## [0.30] - 2026-12-25
 
 Use with Breeze **beta129.12**, **emuhost 0.7m** for an emulator and **pchost 0.9o** for games on the PC (all three are new; only Roughly needs them).
