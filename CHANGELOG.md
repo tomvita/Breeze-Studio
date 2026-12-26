@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.32] - 2026-12-26
+
+Use with Breeze **beta129.13**, **emuhost 0.7m** for an emulator and **pchost 0.9p** for games on the PC (both as with 0.31, attached here again).
+
+- **Search: measure a pie.** Some icons fill like the hand of a clock, for example a skill's cooldown. In **Compare with now, measure a bar or a pie...** pick **pie** and drag a box that just fits the round or square icon: Studio tells how full it is in both pictures, and **Use in Roughly** puts that into the search. It starts at 12 o'clock and goes clockwise; drag the blue line when it starts elsewhere.
+- **Search: old files are deleted by themselves.** A candidate file holds addresses of one run of the game and is of no use after a restart. Studio now notices that the game was started again, and deletes the search files of earlier runs, with their steps and pictures. The status line says how many and how large they were. Files that a search did not make stay.
+- **Fixed: a working pointer chain shown as broken.** A chain through memory that the game allocated after Studio connected stopped halfway in the Memory tab and in a cheat's What it does.
+- **Moving cheats:** where there is no copy of the game's code yet, Studio names the new button in Breeze: **Game Information > Prepare update kit**.
+- The [guide](https://github.com/tomvita/Breeze-Beta/blob/master/docs/breeze%20studio.md) was checked line by line against the program, and corrected.
+
+Tried with made pictures of pies and with stand-in files. Not tried yet: a pie in a real game.
+
 ## [0.31] - 2026-12-25
 
 Use with Breeze **beta129.12**, **emuhost 0.7m** for an emulator (both the same as with 0.30, emuhost re-attached here) and **pchost 0.9p** for games on the PC (new, needed for 32-bit games).
