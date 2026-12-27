@@ -30,7 +30,8 @@ Studio release to use with it, and each Studio release names the Breeze it needs
 
 The address and code are remembered. If Connect fails, the Start page says what to check:
 "nothing answers" means nothing is listening yet (step 4's "First" column), "no answer" means the IP or
-the network is wrong, and a wrong code says where the right one is shown.
+the network is wrong, and a wrong code says where the right one is shown. For a Switch, **System...** then
+appears next to Connect: HOME, Reboot and more through sys-ftp, without Breeze running.
 
 ## Downloads
 
