@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.33] - 2026-12-27
+
+Use with Breeze **beta129.14** (needed for typing into Breeze's keyboard), **emuhost 0.7m** for an emulator and **pchost 0.9p** for games on the PC (both as with 0.32, attached here again).
+
+- **Screen: type straight into Breeze's keyboard.** When Breeze opens its keyboard, just type, as if a USB keyboard were plugged into the Switch: Enter is OK, Esc is Cancel, and Left, Right, Home, End, Backspace and Delete edit. The line at the bottom is for pasting now: click it or press **Tab**, and Enter sends the whole line. With an older Breeze it works as before.
+- **Screen: the picture keeps its size** when that line appears. The window grows to make room and shrinks back after (not when it is maximized or as tall as the screen).
+- **Screen: fixed, the picture jumped back for a moment** after a key press with **Game input** off. The Switch itself was right; Studio showed a picture taken before the key press after a newer one.
+- **System... when Connect to a Switch fails.** The button next to Connect reaches the console through sys-ftp, so it works while Breeze is not running: HOME, how full the memory is, Terminate, Reboot and Shut down.
+
+Details in the [guide](https://github.com/tomvita/Breeze-Beta/blob/master/docs/breeze%20studio.md) and in [PC connect app](https://github.com/tomvita/Breeze-Beta/blob/master/docs/pc%20connect%20app.md).
+
+Tried on a Switch: typing, System..., and that no old picture is shown after a command. Tried only in a test window: the window growing.
+
 ## [0.32] - 2026-12-26
 
 Use with Breeze **beta129.13**, **emuhost 0.7m** for an emulator and **pchost 0.9p** for games on the PC (both as with 0.31, attached here again).
